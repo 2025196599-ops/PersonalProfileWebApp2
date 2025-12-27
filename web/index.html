@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Profile Form</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Personal Profile Form</h1>
+        
+        <form action="ProfileServlet" method="post" id="profileForm">
+            
+            <label>Student ID:</label>
+            <input type="text" name="studentId" id="studentId" required>
+            
+            <label>Name:</label>
+            <input type="text" name="name" id="name" required>
+            
+            <label>Program:</label>
+            <input type="text" name="program" id="program" required>
+            
+            <label>Email:</label>
+            <input type="email" name="email" id="email" required>
+            
+            <label>Hobbies:</label>
+            <input type="text" name="hobbies" id="hobbies">
+            
+            <label>Self Introduction:</label>
+            <textarea name="intro" id="intro" rows="4"></textarea>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <input type="submit" value="Submit Profile" class="btn">
+            </div>
+        </form>
+        
+        <div class="form-actions">
+            <a href="ViewProfilesServlet" class="btn btn-secondary">View All Profiles</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('profileForm').onsubmit = function() {
+            const studentId = document.getElementById('studentId').value.trim();
+            const name = document.getElementById('name').value.trim();
+            const program = document.getElementById('program').value.trim();
+            const email = document.getElementById('email').value.trim();
+           
+            if (!studentId || !name || !program || !email) {
+                alert("⚠️ Please fill in all required fields!");
+                return false;
+            }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("⚠️ Please enter a valid email address!");
+                return false;
+            }
+        };
+    </script>
+</body>
+</html>
